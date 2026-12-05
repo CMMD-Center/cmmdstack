@@ -16,6 +16,9 @@
  *   client/src/styles/brand-v11.css            surfaces, ink, text, borders, tiles, type, corners, shadows
  *   client/src/styles/tokens.css               light error color
  *   client/src/components/brand/brand-horizon.css   the Horizon field and its three hues
+ *
+ * Status colors are the app's darker row and label values (brand-v11.css), not the brighter
+ * app-wide ones in DESIGN.md, because a rendered visual mostly shows status as small text.
  * Names match the app, so CSS written against these works there too. tokens.json holds the same
  * values for scripts and renderers; scripts/check.mjs in cmmdstack fails when the two disagree.
  *
@@ -56,6 +59,7 @@
   --color-warning: #8a5300;
   --color-info: #1d5fbf;
   --brand-layer: 23 23 23;
+  --brand-shadow-color: 23 23 23;
   --brand-sel-bg: rgb(var(--brand-layer) / 0.1);
   --brand-field-line: #8a8a85;
   --brand-tile-warm-bg: #f5e3d4;
@@ -65,13 +69,14 @@
   --brand-tile-blue-bg: #dce8f2;
   --brand-tile-blue-fg: #304e69;
 
-  /* The three Horizon hues. Spend them only as thin rules, the Horizon field and its glow. */
+  /* The three Horizon hues. They mark a moment: the Still field on a cover, the glow under a closing slide. */
   --brand-warm: #ff6b35;
   --brand-pink: #ff0082;
   --brand-cool: #00b4ff;
 
-  /* Chart series, in order. Ink first, then the 600 steps of the V11 palette
-     (client/src/styles/brand-v11-palette.css), each at least 4.5:1 on white. */
+  /* Chart series, in order. Ink first, then blue, orange, purple and rose at their 600 steps and
+     green at 700 in the V11 palette (client/src/styles/brand-v11-palette.css), each at least
+     4.5:1 on white. The app has no chart tokens; these are cmmdstack's, built from that palette. */
   --chart-1: #171717;
   --chart-2: #0064d1;
   --chart-3: #a35f00;
@@ -91,19 +96,22 @@
   --brand-radius-xl: 8px;
   --brand-radius-2xl: 10px;
 
-  /* Lift: cards sit on a soft shadow, not a heavy border. */
-  --brand-shadow-sm: 0 1px 2px rgb(var(--brand-layer) / 0.06), 0 1px 1px rgb(var(--brand-layer) / 0.04);
-  --brand-shadow-md: 0 4px 12px rgb(var(--brand-layer) / 0.08), 0 1px 2px rgb(var(--brand-layer) / 0.04);
-  --brand-shadow-lg: 0 16px 40px rgb(var(--brand-layer) / 0.14), 0 2px 6px rgb(var(--brand-layer) / 0.06);
+  /* Shadows are only for things that float: menus, dialogs, popovers. Cards get none. */
+  --brand-shadow-sm: 0 1px 2px rgb(var(--brand-shadow-color) / 0.06), 0 1px 1px rgb(var(--brand-shadow-color) / 0.04);
+  --brand-shadow-md: 0 4px 12px rgb(var(--brand-shadow-color) / 0.08), 0 1px 2px rgb(var(--brand-shadow-color) / 0.04);
+  --brand-shadow-lg: 0 16px 40px rgb(var(--brand-shadow-color) / 0.14), 0 2px 6px rgb(var(--brand-shadow-color) / 0.06);
   --brand-ease: cubic-bezier(0.2, 0, 0, 1);
 
-  /* The Still Horizon: paper with the three hues glowing from its edges. */
+  /* The Still Horizon: paper with the three hues glowing from its edges. Set all three
+     --brand-horizon properties on the element, plus filter: saturate(1.16), as the app does. */
   --brand-horizon:
-    linear-gradient(115deg, var(--color-bg-primary) 0%, rgb(251 251 250 / 0.82) 34%, rgb(255 255 255 / 0.32) 100%),
+    linear-gradient(115deg, var(--color-bg-primary) 0%, color-mix(in srgb, var(--color-bg-primary) 82%, transparent) 34%, color-mix(in srgb, var(--color-bg-tertiary) 32%, transparent) 100%),
     radial-gradient(105% 90% at 6% 72%, rgb(255 107 53 / 34%) 0%, rgb(255 107 53 / 12%) 37%, transparent 70%),
     radial-gradient(116% 92% at 46% 88%, rgb(255 0 130 / 22%) 0%, rgb(255 0 130 / 8%) 42%, transparent 72%),
     radial-gradient(120% 98% at 94% 26%, rgb(0 180 255 / 30%) 0%, rgb(0 180 255 / 10%) 42%, transparent 76%);
-  /* The Horizon glow under a black panel. */
+  --brand-horizon-position: center, 0% 68%, 45% 82%, 100% 20%;
+  --brand-horizon-size: 100% 100%, 140% 140%, 146% 146%, 142% 142%;
+  /* The Horizon glow under a black panel. Show it at opacity 0.9. */
   --brand-horizon-glow:
     radial-gradient(ellipse at 0% 100%, #ff6b35 0%, transparent 65%),
     radial-gradient(ellipse at 55% 100%, #ff0082 0%, transparent 62%),
@@ -131,6 +139,7 @@
     --color-warning: #ff9f0a;
     --color-info: #0a84ff;
     --brand-layer: 255 255 255;
+    --brand-shadow-color: 0 0 0;
     --brand-sel-bg: rgb(var(--brand-layer) / 0.14);
     --brand-field-line: #6c6c70;
     --brand-tile-warm-bg: #3b2e25;
@@ -169,6 +178,7 @@
   --color-warning: #ff9f0a;
   --color-info: #0a84ff;
   --brand-layer: 255 255 255;
+  --brand-shadow-color: 0 0 0;
   --brand-sel-bg: rgb(var(--brand-layer) / 0.14);
   --brand-field-line: #6c6c70;
   --brand-tile-warm-bg: #3b2e25;
