@@ -65,7 +65,7 @@ The default answer is `/cmmd-mode`, which runs most of the others when its steps
 | Catch up like `/ketchup`, in a short subtitled video of slides, with the waiting calls as text under it | [`/ketchup-video`](../ketchup-video/SKILL.md) |
 | Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |
 | Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |
-| Find where the code is hardest to change and test, Sidekick, chat, connectors and Brain first, with evidence for each candidate | [`/improve-codebase-architecture`](../improve-codebase-architecture/SKILL.md) |
+| Find where the code is hardest to change and test, with evidence for each candidate (in CMMD, Sidekick, chat, connectors and Brain first) | [`/improve-codebase-architecture`](../improve-codebase-architecture/SKILL.md) |
 | Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |
 | Run parallel checks over slices, or race workers | [`/swarm`](../swarm/SKILL.md) |
 | Have different models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |

@@ -19,7 +19,8 @@ for p in \
   agentic-api/src/brain-rag agentic-api/src/brain-storage client/src/components/brain client/src/domains/brain-documents \
   agentic-api/src/private-chat-attachments agentic-api/src/brain-storage-analytics client/src/pages/brain \
   client/src/components/marketplace/connectors \
-  agentic-api/src/agentic-ai/tools/{brain-docs,knowledge,chats,chat-library,custom-connectors,external-tools,workspace-connectors,connection-sharing}; do
+  agentic-api/src/agentic-ai/tools/brain-docs agentic-api/src/agentic-ai/tools/knowledge agentic-api/src/agentic-ai/tools/chats agentic-api/src/agentic-ai/tools/chat-library \
+  agentic-api/src/agentic-ai/tools/custom-connectors agentic-api/src/agentic-ai/tools/external-tools agentic-api/src/agentic-ai/tools/workspace-connectors agentic-api/src/agentic-ai/tools/connection-sharing; do
   git cat-file -e "$BASE:$p" 2>/dev/null || echo "gone: $p"
 done
 ```
@@ -91,7 +92,8 @@ git log "$BASE" --since=90.days --no-renames --name-only --format= -- \
   server/services/sidekick server/repositories/sidekick server/services/brain server/repositories/brain server/routes/brain \
   server/services/composio server/services/mcp server/services/workspace-connectors \
   agentic-api/src/chats agentic-api/src/chat-library agentic-api/src/chat-connector-sources agentic-api/src/private-chat-attachments \
-  agentic-api/src/agentic-ai/tools/{brain-docs,knowledge,chats,chat-library,custom-connectors,external-tools,workspace-connectors,connection-sharing} \
+  agentic-api/src/agentic-ai/tools/brain-docs agentic-api/src/agentic-ai/tools/knowledge agentic-api/src/agentic-ai/tools/chats agentic-api/src/agentic-ai/tools/chat-library \
+  agentic-api/src/agentic-ai/tools/custom-connectors agentic-api/src/agentic-ai/tools/external-tools agentic-api/src/agentic-ai/tools/workspace-connectors agentic-api/src/agentic-ai/tools/connection-sharing \
   agentic-api/src/brain-rag agentic-api/src/brain-storage agentic-api/src/brain-storage-analytics \
   agentic-api/src/composio agentic-api/src/custom-connectors agentic-api/src/external-tools/connectors \
   client/src/components/sidekick client/src/pages/chats-threads client/src/components/brain client/src/pages/brain \

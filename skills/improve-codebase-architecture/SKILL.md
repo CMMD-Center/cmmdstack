@@ -34,16 +34,17 @@ Open a todolist with one entry per step.
 Review the code as it is on the remote default branch (usually `main`), never the user's checkout. A local CMMD clone can sit weeks behind, and a review of it proposes fixes for code that no longer exists.
 
 ```sh
-git fetch --prune origin
+git fetch --prune origin || { echo "fetch failed"; exit 1; }
 git remote set-head origin --auto >/dev/null || { echo "could not read the remote default branch"; exit 1; }
-BASE=$(git symbolic-ref --short refs/remotes/origin/HEAD)
+REF=$(git symbolic-ref --short refs/remotes/origin/HEAD)
+BASE=$(git rev-parse "$REF")
 SHA=$(git rev-parse --short "$BASE")
 REPO=$(git rev-parse --show-toplevel)
 REVIEW=$(mktemp -d "${TMPDIR:-/tmp}/arch-review-$SHA.XXXXXX")
 git worktree add --detach "$REVIEW" "$BASE"
 ```
 
-Every later step reads from `$REVIEW` and runs its git commands against `$BASE`. Many runtimes start each command in a fresh shell, so write down the four values and set `BASE`, `SHA`, `REPO` and `REVIEW` again at the top of every later command, from the values you wrote down (for example `REVIEW=/tmp/arch-review-d157ab99b6.QHaV8j`). Never rerun the `mktemp` line, because it makes a new empty folder. An empty `$BASE` makes the path check report every path as gone. This never touches the user's branch, stash or working tree. Write down `$SHA` and its commit date for the report header.
+`$BASE` is the full commit, not the branch, so every later git command reads the same code as `$REVIEW` even if someone fetches meanwhile. `$REF` is the branch name, kept for step 7. Every later step reads from `$REVIEW` and runs its git commands against `$BASE`. Many runtimes start each command in a fresh shell, so write down the five values and set `REF`, `BASE`, `SHA`, `REPO` and `REVIEW` again at the top of every later command, from the values you wrote down (for example `REVIEW=/tmp/arch-review-d157ab99b6.QHaV8j`). Never rerun the `mktemp` line, because it makes a new empty folder. An empty `$BASE` makes the path check report every path as gone. This never touches the user's branch, stash or working tree. Write down `$SHA` and its commit date for the report header.
 
 When the report is written (end of step 6), remove it from the repo, not from inside it: `cd "$REPO" && git worktree remove "$REVIEW"`.
 
@@ -125,7 +126,7 @@ Remove the review worktree, then ask the user: "Which of these do you want to ex
 
 When the user picks a candidate, run the **debrief** skill on it. Walk the decisions in order: what the deep module hides, where its seam sits, what sits behind the seam, which dependency category applies, which tests survive, and which old tests get deleted.
 
-Debrief writes to `CONTEXT.md` and `docs/adr/`. Make those writes on a new branch from the remote default branch, created with the **worktree-main-sync** skill's `create-worktree-from-origin-main.sh --base "${BASE#origin/}"`, never in the user's current checkout.
+Debrief writes to `CONTEXT.md` and `docs/adr/`. Make those writes on a new branch from the remote default branch, created with the **worktree-main-sync** skill's `create-worktree-from-origin-main.sh --base "${REF#origin/}"`, never in the user's current checkout.
 
 - To compare interface shapes, run the **architect** skill with checkpoint. It designs at least two shapes and compares them on depth.
 - When a term settles that `CONTEXT.md` doesn't have, add it in the debrief skill's `CONTEXT-FORMAT.md` format. CMMD's glossary has no entries yet for Sidekick, Brain or connector, so the first candidate in the core will likely add them.
