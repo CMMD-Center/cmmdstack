@@ -160,7 +160,7 @@ if (!readFileSync(join(skillsDir, "cmmd-mode", "SKILL.md"), "utf8").includes("##
   // Every file that draws or publishes a visual points at the style. Add a new one here.
   const visual = [
     "ketchup/SKILL.md", "ketchup-video/SKILL.md", "how/references/explainer-prompt.md", "teach/SKILL.md",
-    "pr/SKILL.md", "pr/references/visuals.md", "debrief/SKILL.md",
+    "pr/SKILL.md", "pr/references/visuals.md", "improve-codebase-architecture/references/report.md", "debrief/SKILL.md",
     "statechart/SKILL.md", "statechart/references/render.md", "cmmd-mode/SKILL.md", "cmmd-mode/playbooks/prototype.md",
     "cmmd-mode/references/pi-tools.md", "cmmd-mode/references/muse-tools.md",
   ];
