@@ -40,4 +40,4 @@ Write as you go. Do not batch it to the end.
 
 ## Reply
 
-Close with the settled decisions, the files you wrote or changed, the guards you proposed, and anything still open with who owns it. If the runtime can publish a page (for example a Claude artifact), publish one page with the flow and the user journey the debrief settled, and link it.
+Close with the settled decisions, the files you wrote or changed, the guards you proposed, and anything still open with who owns it. If the runtime can publish a page (for example a Claude artifact), publish one page with the flow and the user journey the debrief settled, in CMMD's look from the [**cmmd-visual-style**](../cmmd-visual-style/SKILL.md) skill, and link it.

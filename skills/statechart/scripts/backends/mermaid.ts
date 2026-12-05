@@ -94,8 +94,8 @@ const esc = (s: string, quoted = false) => {
 const or = (names: Iterable<string>) => [...names].sort(byText).join(" or ");
 
 const MARK_STYLES = {
-  breaks: "fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834",
-  mayBreak: "fill:#fff3e6,stroke:#e8730c,stroke-width:2.5px,color:#b85a06",
+  breaks: "stroke:#dc2626,stroke-width:2.5px,color:#dc2626",
+  mayBreak: "stroke:#8a5300,stroke-width:2.5px,color:#8a5300",
 };
 
 export function mermaidLines(chart: Chart) {

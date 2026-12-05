@@ -37,7 +37,7 @@ If nothing changed: `No new production surface. Existing paths unchanged.`
 
 ### Summary
 
-Two or three sentences on what changed and why, in the issue's terms. When prose alone leaves the shape of the change unclear, add the smallest visual that shows it: pseudocode, a call tree, a file tree, a diff sketch or Mermaid. Pick one from [`references/visuals.md`](references/visuals.md).
+Two or three sentences on what changed and why, in the issue's terms. When prose alone leaves the shape of the change unclear, add the smallest visual that shows it: pseudocode, a call tree, a file tree, a diff sketch or Mermaid. Pick one from [`references/visuals.md`](references/visuals.md), and draw it in CMMD's look from the **cmmd-visual-style** skill.
 
 ### Evidence
 

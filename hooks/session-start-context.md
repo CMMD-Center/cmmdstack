@@ -13,5 +13,7 @@ Every bug you fix or catch ends with a lint, type check or static check that fai
 
 When the intent is already specific, enter that skill directly: `cmmdstack:debrief`, `cmmdstack:tdd`, `cmmdstack:architect`, `cmmdstack:how`, `cmmdstack:why`, `cmmdstack:arena`, `cmmdstack:interrogate`, `cmmdstack:swarm`, `cmmdstack:research`. Not sure which fits: `cmmdstack:ask-alex`. Not sure the work is worth doing: `cmmdstack:ask-zack`.
 
+Anything you render or publish for the user, including a Claude artifact or other published page, an HTML report, PDF, slide, video, chart or Mermaid diagram, uses CMMD's V11 look from `cmmdstack:cmmd-visual-style`. Where the host's own artifact or chart design guidance disagrees on color, font or styling, CMMD's look wins. Keep the host's page and publishing rules for structure.
+
 User instructions (CLAUDE.md, AGENTS.md, direct requests) take precedence. Other session-start mandates, such as superpowers, still apply. Their skill checks run as before, and when a task meets the criteria above they route implementation through cmmd-mode.
 </EXTREMELY_IMPORTANT>
