@@ -68,7 +68,7 @@ You ask Sidekick once. Strategy sets the direction, Brain, Apps and Comms bring 
 | Area | Skills |
 |---|---|
 | Start here | `cmmd-mode`, `ask-alex`, `ask-zack`, `alex-mode`, `cmmd-help`, `setup-cmmdstack`, `connect-cmmd`, `cmmd-visual-style` |
-| Planning and design | `debrief`, `architect`, `arena`, `interrogate`, `figure-it-out`, `statechart`, the `principle-*` skills |
+| Planning and design | `debrief`, `architect`, `improve-codebase-architecture`, `arena`, `interrogate`, `figure-it-out`, `statechart`, the `principle-*` skills |
 | Investigation | `how`, `why`, `research`, `blast-radius`, `recall` |
 | Fixing mistakes for good | `correct`, `deslop`, `no-comments`, `thermos`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review` |
 | Verification | `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `benchmark-checklist`, `test-assertion-quality`, `tdd` |

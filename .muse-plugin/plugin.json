@@ -166,6 +166,11 @@
         "enabledDefault": true
       },
       {
+        "id": "improve-codebase-architecture",
+        "path": "skills/improve-codebase-architecture/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "in-your-own-words",
         "path": "skills/in-your-own-words/SKILL.md",
         "enabledDefault": true
