@@ -13,5 +13,7 @@ When the intent is already specific, enter that skill directly: `plugin:cmmdstac
 
 Resolve every Claude tool, model, and built-in skill a cmmdstack skill names through the Muse mapping in the `cmmd-mode` skill directory, `references/muse-tools.md`.
 
+Anything you render or publish for the user, including a Claude artifact or other published page, an HTML report, PDF, slide, video, chart or Mermaid diagram, uses CMMD's V11 look from `plugin:cmmdstack:cmmd-visual-style`. Where the host's own artifact or chart design guidance disagrees on color, font or styling, CMMD's look wins. Keep the host's page and publishing rules for structure.
+
 User instructions (AGENTS.md, direct requests) take precedence. Other session-start mandates still apply. Their skill checks run as before, and when a task meets the criteria above they route implementation through cmmd-mode.
 </EXTREMELY_IMPORTANT>

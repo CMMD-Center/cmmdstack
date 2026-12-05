@@ -141,13 +141,36 @@ if (!readFileSync(join(skillsDir, "cmmd-mode", "SKILL.md"), "utf8").includes("##
   if (JSON.stringify(json) !== JSON.stringify(tokens)) {
     errors.push("skills/cmmd-visual-style/assets/tokens.json: differs from tokens.css; run node skills/cmmd-visual-style/scripts/tokens.mjs > skills/cmmd-visual-style/assets/tokens.json");
   }
-  const palette = new Set(Object.values(tokens.light).map((v) => v.toLowerCase()));
-  for (const hex of readFileSync(join(style, "mermaid-init.txt"), "utf8").match(/#[0-9a-fA-F]{6}/g) ?? []) {
-    if (!palette.has(hex.toLowerCase())) errors.push(`skills/cmmd-visual-style/assets/mermaid-init.txt: ${hex} is not a light token in tokens.css`);
+  // Mermaid needs opaque hex, so a dark token with alpha counts as its color over the black page.
+  const hexes = (map) => {
+    const out = new Set();
+    for (const v of Object.values(map)) {
+      if (/^#[0-9a-f]{6}$/i.test(v)) out.add(v.toLowerCase());
+      const m = v.match(/^rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)$/);
+      if (m) out.add("#" + m.slice(1, 4).map((c) => Math.round(Number(c) * Number(m[4])).toString(16).padStart(2, "0")).join(""));
+    }
+    return out;
+  };
+  for (const [file, mode] of [["mermaid-init.txt", "light"], ["mermaid-init-dark.txt", "dark"]]) {
+    const palette = hexes(tokens[mode]);
+    for (const hex of readFileSync(join(style, file), "utf8").match(/#[0-9a-fA-F]{6}/g) ?? []) {
+      if (!palette.has(hex.toLowerCase())) errors.push(`skills/cmmd-visual-style/assets/${file}: ${hex} is not a ${mode} token in tokens.css`);
+    }
   }
-  const visual = ["ketchup/SKILL.md", "ketchup-video/SKILL.md", "how/references/explainer-prompt.md", "teach/SKILL.md", "pr/references/visuals.md"];
+  // Every file that draws or publishes a visual points at the style. Add a new one here.
+  const visual = [
+    "ketchup/SKILL.md", "ketchup-video/SKILL.md", "how/references/explainer-prompt.md", "teach/SKILL.md",
+    "pr/SKILL.md", "pr/references/visuals.md", "debrief/SKILL.md",
+    "statechart/SKILL.md", "statechart/references/render.md", "cmmd-mode/SKILL.md", "cmmd-mode/playbooks/prototype.md",
+    "cmmd-mode/references/pi-tools.md", "cmmd-mode/references/muse-tools.md",
+  ];
   for (const f of visual) {
     if (!readFileSync(join(skillsDir, f), "utf8").includes("cmmd-visual-style")) errors.push(`skills/${f}: draws visuals but does not point at cmmd-visual-style`);
+  }
+  // The session-start text reaches every install, so it carries the rule for artifacts no skill names.
+  for (const f of ["hooks/session-start-context.md", "hooks/session-start-muse.md"]) {
+    const text = readFileSync(join(root, f), "utf8");
+    if (!text.includes("cmmd-visual-style") || !/artifact/i.test(text)) errors.push(`${f}: must tell agents that every artifact and visual uses cmmd-visual-style`);
   }
   const sheet = readFileSync(join(root, "docs", "tip-sheet.src.html"), "utf8");
   if (!sheet.includes("  {{TOKENS}}")) errors.push("docs/tip-sheet.src.html: must take its tokens from {{TOKENS}} (cmmd-visual-style)");
